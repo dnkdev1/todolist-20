@@ -4,6 +4,10 @@ import type { DomainTodolist } from "@/features/todolists/lib/types"
 import List from "@mui/material/List"
 import { TaskItem } from "./TaskItem/TaskItem"
 import { TasksSkeleton } from "./TasksSkeleton/TasksSkeleton"
+import { useState } from "react"
+import {
+  TasksPagination
+} from "@/features/todolists/ui/Todolists/TodolistItem/Tasks/TasksPagination/TasksPagination.tsx"
 
 type Props = {
   todolist: DomainTodolist
@@ -11,12 +15,12 @@ type Props = {
 
 export const Tasks = ({ todolist }: Props) => {
   const { id, filter } = todolist
-
+  const [page, setPage] = useState(1)
   // const { data, isLoading } = useGetTasksQuery(id)
 
   const { data, isLoading } = useGetTasksQuery({
     todolistId: id,
-    params: { page: 2 },
+    params: { page },
   })
 
   let filteredTasks = data?.items
@@ -38,6 +42,7 @@ export const Tasks = ({ todolist }: Props) => {
       ) : (
         <List>{filteredTasks?.map((task) => <TaskItem key={task.id} task={task} todolist={todolist} />)}</List>
       )}
+      <TasksPagination totalCount={data?.totalCount || 0} page={page} setPage={setPage} />
     </>
   )
 }
