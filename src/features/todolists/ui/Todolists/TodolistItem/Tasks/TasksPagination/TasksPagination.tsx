@@ -17,6 +17,7 @@ export const TasksPagination = ({ totalCount, page, setPage }: Props) => {
 
   return (
     <>
+
       <Pagination
         count={Math.ceil(totalCount / PAGE_SIZE)}
         page={page}
@@ -25,9 +26,11 @@ export const TasksPagination = ({ totalCount, page, setPage }: Props) => {
         color="primary"
         className={styles.pagination}
       />
+
       <div className={styles.totalCount}>
         <Typography variant="caption">Total: {totalCount}</Typography>
       </div>
+
     </>
   )
 }
