@@ -8,8 +8,8 @@ import { TodolistItem } from "./TodolistItem/TodolistItem"
 
 export const Todolists = () => {
   const { data: todolists, isLoading } = useGetTodolistsQuery(undefined, {
-    pollingInterval: 300000,
-    skipPollingIfUnfocused: true,
+    pollingInterval: 90000000000000000000000000000000000000000000000000000000000000000000000000000000000,
+    skipPollingIfUnfocused: false,
   })
 
   if (isLoading) {

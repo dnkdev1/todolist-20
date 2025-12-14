@@ -23,4 +23,4 @@ export const authApi = baseApi.injectEndpoints({
 
 
 
-export const { useLoginMutation, useLogoutMutation, useMeQuery, useGetCaptchaUrlQuery } = authApi
+export const { useLoginMutation, useLogoutMutation, useMeQuery, useGetCaptchaUrlQuery, useLazyGetCaptchaUrlQuery } = authApi

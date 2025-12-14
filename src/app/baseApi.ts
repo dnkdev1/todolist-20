@@ -6,7 +6,7 @@ export const baseApi = createApi({
   reducerPath: "todolistsApi",
   tagTypes: ["Todolist", "Task"],
   keepUnusedDataFor: 5,
-  refetchOnFocus: true,
+  refetchOnFocus: false,
   refetchOnReconnect: true,
   baseQuery: async (args, api, extraOptions) => {
     const result = await fetchBaseQuery({

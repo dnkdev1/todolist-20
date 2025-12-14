@@ -3,7 +3,7 @@ import { AUTH_TOKEN } from "@/common/constants"
 import { ResultCode } from "@/common/enums"
 import { useAppDispatch, useAppSelector } from "@/common/hooks"
 import { getTheme } from "@/common/theme"
-import { useGetCaptchaUrlQuery, useLoginMutation } from "@/features/auth/api/authApi"
+import { useLazyGetCaptchaUrlQuery, useLoginMutation } from "@/features/auth/api/authApi"
 import { type LoginInputs, loginSchema } from "@/features/auth/lib/schemas"
 import { zodResolver } from "@hookform/resolvers/zod"
 import Button from "@mui/material/Button"
@@ -22,13 +22,9 @@ export const Login = () => {
   const dispatch = useAppDispatch()
   const [login] = useLoginMutation()
 
+  const [getCaptchaUrl] = useLazyGetCaptchaUrlQuery()
+
   const captchaUrl = useAppSelector(selectCaptchaUrl)
-
-  const {data: captcha} = useGetCaptchaUrlQuery()
-
-  if(captcha?.url && captcha !== undefined){
-    dispatch(setCaptchaUrlAC({captchaUrl: captcha.url}))
-  }
 
   const theme = getTheme(themeMode)
 
@@ -40,8 +36,9 @@ export const Login = () => {
     formState: { errors },
   } = useForm<LoginInputs>({
     resolver: zodResolver(loginSchema),
-    defaultValues: { email: "", password: "", rememberMe: false },
+    defaultValues: { email: "", password: "", rememberMe: false, captcha: "" },
   })
+
 
   const onSubmit: SubmitHandler<LoginInputs> = (data) => {
     login(data).then((res) => {
@@ -49,6 +46,12 @@ export const Login = () => {
         dispatch(setIsLoggedInAC({ isLoggedIn: true }))
         localStorage.setItem(AUTH_TOKEN, res.data.data.token)
         reset()
+      } else if (res.data?.resultCode === 10) {
+        getCaptchaUrl().then((res) => {
+          if (res.data?.url) {
+            dispatch(setCaptchaUrlAC({ captchaUrl: res.data.url }))
+          }
+        })
       }
     })
   }
@@ -78,16 +81,38 @@ export const Login = () => {
             </p>
           </FormLabel>
           <FormGroup>
-            <TextField label="Email" margin="normal" error={!!errors.email} {...register("email")} />
-            {errors.email && <span className={styles.errorMessage}>{errors.email.message}</span>}
             <TextField
+              value={"dnkdev@outlook.com"}
+              label="Email"
+              margin="normal"
+              error={!!errors.email}
+              {...register("email")}
+            />
+            {/*{errors.email && <span className={styles.errorMessage}>{errors.email.message}</span>}*/}
+
+            <TextField
+              value={"6GBRW2ghY9i8.K2"}
               type="password"
               label="Password"
               margin="normal"
               error={!!errors.email}
               {...register("password")}
             />
-            {errors.password && <span className={styles.errorMessage}>{errors.password.message}</span>}
+            {/*{errors.password && <span className={styles.errorMessage}>{errors.password.message}</span>}*/}
+
+            {captchaUrl ? (
+              <>
+                <img src={captchaUrl} />
+                <TextField
+                  label="Captcha"
+                  margin="normal"
+                  error={!!errors.captcha}
+                  {...register("captcha", { required: "Введите символы с картинки" })}
+                />
+                {errors.captcha && <span className={styles.errorMessage}>{errors.captcha.message}</span>}
+              </>
+            ) : null}
+
             <FormControlLabel
               label={"Remember me"}
               control={
@@ -98,16 +123,10 @@ export const Login = () => {
                 />
               }
             />
+
             <Button type="submit" variant="contained" color="primary">
               Login
             </Button>
-
-            {
-              captchaUrl ? <img src={captchaUrl}/> : null
-            }
-
-
-
           </FormGroup>
         </FormControl>
       </form>
