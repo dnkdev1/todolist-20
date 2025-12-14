@@ -1,9 +1,9 @@
-import { selectThemeMode, setIsLoggedInAC } from "@/app/app-slice"
+import { selectCaptchaUrl, selectThemeMode, setCaptchaUrlAC, setIsLoggedInAC } from "@/app/app-slice"
 import { AUTH_TOKEN } from "@/common/constants"
 import { ResultCode } from "@/common/enums"
 import { useAppDispatch, useAppSelector } from "@/common/hooks"
 import { getTheme } from "@/common/theme"
-import { useLoginMutation } from "@/features/auth/api/authApi"
+import { useGetCaptchaUrlQuery, useLoginMutation } from "@/features/auth/api/authApi"
 import { type LoginInputs, loginSchema } from "@/features/auth/lib/schemas"
 import { zodResolver } from "@hookform/resolvers/zod"
 import Button from "@mui/material/Button"
@@ -19,10 +19,16 @@ import styles from "./Login.module.css"
 
 export const Login = () => {
   const themeMode = useAppSelector(selectThemeMode)
-
+  const dispatch = useAppDispatch()
   const [login] = useLoginMutation()
 
-  const dispatch = useAppDispatch()
+  const captchaUrl = useAppSelector(selectCaptchaUrl)
+
+  const {data: captcha} = useGetCaptchaUrlQuery()
+
+  if(captcha?.url && captcha !== undefined){
+    dispatch(setCaptchaUrlAC({captchaUrl: captcha.url}))
+  }
 
   const theme = getTheme(themeMode)
 
@@ -95,6 +101,13 @@ export const Login = () => {
             <Button type="submit" variant="contained" color="primary">
               Login
             </Button>
+
+            {
+              captchaUrl ? <img src={captchaUrl}/> : null
+            }
+
+
+
           </FormGroup>
         </FormControl>
       </form>
