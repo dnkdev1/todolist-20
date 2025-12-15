@@ -23,7 +23,6 @@ export const Login = () => {
   const [login] = useLoginMutation()
 
   const [getCaptchaUrl] = useLazyGetCaptchaUrlQuery()
-
   const captchaUrl = useAppSelector(selectCaptchaUrl)
 
   const theme = getTheme(themeMode)
@@ -38,7 +37,6 @@ export const Login = () => {
     resolver: zodResolver(loginSchema),
     defaultValues: { email: "", password: "", rememberMe: false, captcha: "" },
   })
-
 
   const onSubmit: SubmitHandler<LoginInputs> = (data) => {
     login(data).then((res) => {
@@ -82,23 +80,23 @@ export const Login = () => {
           </FormLabel>
           <FormGroup>
             <TextField
-              value={"dnkdev@outlook.com"}
+              // value={"dnkdev@outlook.com"}
               label="Email"
               margin="normal"
               error={!!errors.email}
               {...register("email")}
             />
-            {/*{errors.email && <span className={styles.errorMessage}>{errors.email.message}</span>}*/}
+            {errors.email && <span className={styles.errorMessage}>{errors.email.message}</span>}
 
             <TextField
-              value={"6GBRW2ghY9i8.K2"}
+              // value={"6GBRW2ghY9i8.K2"}
               type="password"
               label="Password"
               margin="normal"
               error={!!errors.email}
               {...register("password")}
             />
-            {/*{errors.password && <span className={styles.errorMessage}>{errors.password.message}</span>}*/}
+            {errors.password && <span className={styles.errorMessage}>{errors.password.message}</span>}
 
             {captchaUrl ? (
               <>
@@ -107,7 +105,7 @@ export const Login = () => {
                   label="Captcha"
                   margin="normal"
                   error={!!errors.captcha}
-                  {...register("captcha", { required: "Введите символы с картинки" })}
+                  {...register("captcha", { required: "введите символы" })}
                 />
                 {errors.captcha && <span className={styles.errorMessage}>{errors.captcha.message}</span>}
               </>
