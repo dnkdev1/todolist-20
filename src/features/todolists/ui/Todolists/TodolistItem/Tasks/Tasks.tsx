@@ -15,7 +15,6 @@ type Props = {
 export const Tasks = ({ todolist }: Props) => {
   const { id, filter } = todolist
   const [page, setPage] = useState(1)
-  // const { data, isLoading } = useGetTasksQuery(id)
 
   const { data, currentData, isLoading, isFetching } = useGetTasksQuery({
     todolistId: id,

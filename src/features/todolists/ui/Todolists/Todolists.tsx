@@ -7,10 +7,7 @@ import Paper from "@mui/material/Paper"
 import { TodolistItem } from "./TodolistItem/TodolistItem"
 
 export const Todolists = () => {
-  const { data: todolists, isLoading } = useGetTodolistsQuery(undefined, {
-    pollingInterval: 90000000000000000000000000000000000000000000000000000000000000000000000000000000000,
-    skipPollingIfUnfocused: false,
-  })
+  const { data: todolists, isLoading } = useGetTodolistsQuery()
 
   if (isLoading) {
     return (
